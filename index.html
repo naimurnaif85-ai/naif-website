@@ -1,0 +1,530 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Naimur Naif portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Cinematic scroll portfolio for Naimur Rashid Naif, a Dhaka based Instagram content creator, PR model and AI influencer maker. A studio portrait turns as you scroll. Browse work categories, reach stats, collaboration packages and contact links (WhatsApp, Instagram, Snapchat, Facebook, TikTok). Creator media kit, influencer rate card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: one fixed canvas holds the studio portrait. Scroll scrubs its frames and slides the camera side to side between sections, with dark glass panels over it. Look borrowed from the CV: crimson on near-black, solid red label tabs, outlined pills, dotted rules, selection-handle frames. */
+:root{
+  --bg:#080304; --bg2:#150709; --ink:#f7efee; --mute:#bba6a5;
+  --red:#d62b2f; --red-hi:#ff5256; --red-deep:#2a0b0f;
+  --line:rgba(255,255,255,.14); --line-red:rgba(214,43,47,.6);
+  --glass:rgba(13,4,6,.66);
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;opacity:0;pointer-events:none}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+
+/* fixed stage */
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;filter:hue-rotate(24deg) saturate(1.05);background:var(--bg)}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,3,4,.88) 0%,rgba(8,3,4,.45) 42%,rgba(8,3,4,0) 72%),linear-gradient(0deg,rgba(8,3,4,.95) 0%,rgba(8,3,4,0) 38%)}
+#dim{position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(8,3,4,.74);opacity:0}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--red);z-index:20}
+
+/* header */
+header.top{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(180deg,rgba(8,3,4,.85),rgba(8,3,4,0))}
+.mono{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.02em}
+.mono b{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1;color:var(--red-hi)}
+nav.links{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,2rem)}
+nav.links a{text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.82}
+nav.links a:hover{opacity:1;color:var(--red-hi)}
+@media(max-width:720px){nav.links .l{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.4rem;border-radius:999px;border:1px solid var(--red);
+  background:var(--red);color:#fff;font:600 .9rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{background:var(--red-hi);border-color:var(--red-hi);transform:translateY(-2px)}
+.btn.ghost{background:rgba(8,3,4,.4);border-color:var(--line-red);color:var(--ink)}
+.btn.ghost:hover{background:rgba(214,43,47,.22);border-color:var(--red-hi)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* sections */
+main{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto}
+section{position:relative;padding-block:clamp(56px,9vw,110px)}
+.sec .wrap::before{content:"";display:block;border-top:2px dotted var(--line-red);margin-bottom:clamp(40px,6vw,72px)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.65rem 1.5rem;font-size:clamp(.82rem,1.5vw,1rem)}
+h2{font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.15;margin:1.1rem 0 .7rem;text-wrap:balance}
+.lede{max-width:56ch;color:var(--mute);font-size:1rem}
+.panel{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding-top:110px;padding-bottom:clamp(40px,8vw,90px)}
+.hero .wrap{width:100%}
+.hero .copy{max-width:640px}
+.hello{display:block;font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:300}
+h1 .n1,h1 .n2{display:block;font-weight:700;line-height:1.02;letter-spacing:-.01em;font-size:clamp(2.7rem,8.2vw,6.2rem)}
+h1 em{font-family:var(--serif);font-style:normal;font-weight:400;color:var(--red-hi);font-size:1.18em;line-height:.8;padding-right:.02em}
+.role{margin-top:1rem;font-size:clamp(.95rem,1.8vw,1.15rem);font-weight:400}
+.role span{color:var(--red-hi);padding:0 .35em}
+.hero p.sub{margin-top:.9rem;color:var(--mute);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.cue{display:flex;align-items:center;gap:.7rem;margin-top:2.2rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--red-hi),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:0 0}50%{transform:scaleY(1);transform-origin:0 0}51%{transform-origin:0 100%}100%{transform:scaleY(.2);transform-origin:0 100%}}
+
+/* reach */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:1.8rem}
+.tile{padding:1.4rem 1rem;text-align:center;border:1px solid var(--line-red);border-radius:14px;background:rgba(214,43,47,.08)}
+.tile b{display:block;font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;color:var(--red-hi);line-height:1.1;font-variant-numeric:tabular-nums}
+.tile > span{display:block;margin-top:.3rem;font-size:.85rem;color:var(--mute)}
+.chart{margin-top:1.8rem;padding:clamp(1rem,3vw,1.8rem)}
+.chart h3{font-size:1rem;font-weight:600}
+.chart .cap{font-size:.8rem;color:var(--mute);margin:.2rem 0 1.2rem}
+.rows{display:grid;gap:1rem;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:center}
+.rows .lab{font-size:.85rem;line-height:1.3}
+.rows .lab b{display:block;font-weight:600;color:var(--ink)}
+.rows .lab span{color:var(--mute);font-size:.78rem}
+.track{position:relative;height:26px;border-radius:6px;background:
+  linear-gradient(90deg,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%,transparent 25%,transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) 50%,transparent 50%,transparent calc(75% - 1px),var(--line) calc(75% - 1px),var(--line) 75%,transparent 75%)}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--red);width:var(--w);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar.ext{background:repeating-linear-gradient(135deg,rgba(214,43,47,.55) 0 6px,rgba(214,43,47,.18) 6px 12px);border:1px solid var(--line-red)}
+.armed .bar{transform:scaleX(0)} .armed.in .bar{transform:scaleX(1)}
+.axis{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:1rem;margin-top:.5rem}
+.axis div{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:1.4rem}
+.notes p{font-size:.88rem;color:var(--mute)} .notes p b{color:var(--ink);font-weight:600}
+.brands{margin-top:2.2rem}
+.brands h3{font-size:1.05rem;font-weight:600;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{padding:.4rem 1rem;border:1px solid var(--red);border-radius:999px;font-size:.85rem;font-weight:500;background:rgba(8,3,4,.5)}
+@media(max-width:620px){.rows,.axis{grid-template-columns:minmax(0,1fr);gap:.4rem}.axis>span{display:none}.rows .lab{margin-top:.5rem}}
+
+/* work */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:1.8rem}
+.cat{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem .5rem;background:rgba(214,43,47,.07);border:1px solid var(--line-red);border-radius:14px;color:var(--ink);cursor:pointer;font:500 .82rem/1.25 var(--sans);text-align:center;transition:background .2s,transform .2s}
+.cat:hover{transform:translateY(-3px);background:rgba(214,43,47,.16)}
+.cat .ico{width:54px;height:54px;border-radius:14px;background:var(--red-deep);display:grid;place-items:center;color:var(--red-hi);transition:background .2s,color .2s}
+.cat .ico svg{width:26px;height:26px}
+.cat[aria-selected="true"]{background:rgba(214,43,47,.28);border-color:var(--red-hi)}
+.cat[aria-selected="true"] .ico{background:var(--red);color:#fff}
+.stagewrap{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:1.4rem;padding:clamp(1rem,3vw,1.8rem);align-items:start}
+@media(max-width:820px){.stagewrap{grid-template-columns:minmax(0,1fr)}}
+.sel{position:relative;display:block;margin:10px;aspect-ratio:4/5;max-width:100%;text-decoration:none}
+.sel .open{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(0deg,rgba(8,3,4,.92),transparent);font-size:.85rem;font-weight:600}
+.sel img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:2px;outline:1px solid rgba(255,255,255,.55)}
+.sel i{z-index:3;position:absolute;width:12px;height:12px;background:var(--red)}
+.sel i:nth-of-type(1){left:-6px;top:-6px}.sel i:nth-of-type(2){right:-6px;top:-6px}.sel i:nth-of-type(3){left:-6px;bottom:-6px}.sel i:nth-of-type(4){right:-6px;bottom:-6px}
+.sel svg{z-index:3;position:absolute;right:-18px;bottom:-24px;width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.info h3{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:700}
+.info p{color:var(--mute);margin-top:.5rem;max-width:52ch}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:1.3rem}
+.post{position:relative;display:block;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid var(--line);text-decoration:none;background:#000;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--red-hi)}
+.post img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .5s}
+.post:hover img{transform:scale(1.05)}
+.post::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,3,4,.92),rgba(8,3,4,0) 55%)}
+.post .k{position:absolute;z-index:2;left:10px;top:10px;padding:.15rem .6rem;border-radius:999px;background:var(--red);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.1em}
+.post .go{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;font-size:.82rem;font-weight:600;line-height:1.3}
+.post .go small{display:block;font-weight:400;color:var(--mute);font-size:.72rem;margin-top:2px}
+.post .play{position:absolute;z-index:2;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(8,3,4,.6);display:grid;place-items:center;border:1px solid rgba(255,255,255,.5)}
+.post .play svg{width:14px;height:14px;margin-left:2px}
+.more{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* toolkit */
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.pill{padding:.55rem 1.2rem;border-radius:12px;border:1.5px solid var(--red);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(8,3,4,.55)}
+.pill:nth-child(3n+2){background:#fff;color:#16090a;border-color:#fff}
+.soft{display:flex;flex-wrap:wrap;gap:clamp(12px,2.5vw,24px);margin-top:2rem}
+.sw{width:92px;text-align:center}
+.sw .t{height:68px;border-radius:14px;background:var(--red-deep);display:grid;place-items:center;font-weight:700;font-size:1.45rem;color:var(--red-hi);border:1px solid rgba(214,43,47,.35)}
+.sw .t.s{font-size:1rem;line-height:1.05}
+.dots5{display:flex;justify-content:center;gap:5px;margin-top:.6rem}
+.dots5 i{width:7px;height:7px;border-radius:50%;background:#fff}.dots5 i.o{background:transparent;border:1.5px solid #fff}
+.sw span{display:block;font-size:.72rem;color:var(--mute);margin-top:.35rem}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:1.8rem}
+.pkl{display:block;position:relative;cursor:pointer}
+.pk{height:100%;display:flex;flex-direction:column;gap:.6rem;padding:1.4rem 1.2rem 1.3rem;border-radius:16px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,background .25s}
+.pkl:hover .pk{transform:translateY(-4px)}
+.pkl input:checked + .pk{border-color:var(--red-hi);background:rgba(214,43,47,.18);box-shadow:0 0 0 1px var(--red-hi)}
+.pkl input:focus-visible + .pk{outline:2px solid var(--red-hi);outline-offset:3px}
+.pk .badge{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--line-red);color:var(--red-hi)}
+.pk.feat .badge{background:var(--red);color:#fff;border-color:var(--red)}
+.pk h3{font-size:1.2rem;font-weight:700;line-height:1.2}
+.pk .price{font-size:clamp(1.8rem,3vw,2.3rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pk .price small{font-size:.8rem;font-weight:500;color:var(--mute);margin-left:.3rem}
+.pk .price.q{font-size:1.35rem}
+.pk ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.4rem;font-size:.86rem;color:var(--mute)}
+.pk li{position:relative;padding-left:1.3rem}
+.pk li::before{content:"✱";position:absolute;left:0;top:0;color:var(--red-hi);font-size:.8rem}
+.pkl .tick{position:absolute;right:14px;top:14px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.pkl input:checked ~ .tick{background:var(--red);border-color:var(--red)}
+.pkl input:checked ~ .tick::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.pick{margin-top:1.2rem;padding:1.1rem 1.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.pick p{font-size:.95rem}.pick p b{font-weight:600;color:var(--red-hi)}
+.pick .act{display:flex;flex-wrap:wrap;gap:.6rem}
+.fine{margin-top:.8rem;font-size:.8rem;color:var(--mute)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:1.8rem;align-items:stretch}
+@media(max-width:820px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+.wa{padding:clamp(1.3rem,3vw,2rem);display:flex;flex-direction:column;gap:1rem;justify-content:center}
+.wa .num{font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:700;font-variant-numeric:tabular-nums;user-select:all;word-break:break-all}
+.wa .row{display:flex;flex-wrap:wrap;gap:.7rem}
+.chan{display:grid;gap:10px;align-content:start}
+.ch{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border-radius:14px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;min-width:0;transition:border-color .2s,transform .2s}
+a.ch:hover{border-color:var(--red-hi);transform:translateX(4px)}
+.ch .b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.ch .b svg{width:19px;height:19px}
+.ch div{min-width:0;flex:1}
+.ch strong{display:block;font-weight:600;font-size:.92rem}
+.ch span{display:block;font-size:.8rem;color:var(--mute);overflow-wrap:anywhere}
+.ch button{flex:none;font:600 .75rem var(--sans);padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line-red);background:transparent;color:var(--ink);cursor:pointer}
+.ch button:hover{background:rgba(214,43,47,.25)}
+footer{position:relative;z-index:2;padding-block:2rem calc(2rem + 56px);text-align:center;color:var(--mute);font-size:.8rem}
+.fab{position:fixed;z-index:12;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.fab:hover{background:var(--red-hi);transform:scale(1.08)}
+.fab svg{width:26px;height:26px}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;gap:1rem;text-align:center;transition:opacity .7s .1s,visibility .7s .1s}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--serif);font-weight:400;font-size:4.5rem;color:var(--red-hi);line-height:1}
+#loader .bar2{width:min(260px,70vw);height:3px;background:var(--line);margin:0 auto;overflow:hidden}
+#loader .bar2 i{display:block;height:100%;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
+#loader span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}.bar,.btn,.cat,.post,.post img,.pk{transition:none}}
+</style>
+
+<div id="loader" role="status" aria-live="polite"><b>N</b><div class="bar2"><i id="lbar"></i></div><span id="lpct">Loading 0%</span></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="veil"></div><div id="dim"></div><div id="prog"></div>
+
+<header class="top">
+  <a class="mono" href="#top" aria-label="Naimur Rashid Naif, top of page"><b>N</b><span>Naimur Naif</span></a>
+  <nav class="links" aria-label="Sections">
+    <a class="l" href="#reach">Reach</a><a class="l" href="#work">Work</a><a class="l" href="#packages">Packages</a><a class="l" href="#contact">Contact</a>
+    <a class="btn" id="hdr-wa" href="#" target="_blank" rel="noopener" style="opacity:1;text-transform:none;letter-spacing:0;font-size:.85rem;padding:.6rem 1.1rem;color:#fff">WhatsApp</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" data-cam="hero">
+  <div class="wrap"><div class="copy">
+    <h1><span class="hello">Hello,</span><span class="n1">I'm <em>N</em>aimur</span><span class="n2">Rashid Naif</span></h1>
+    <p class="role">Content creator<span>✱</span>AI influencer maker<span>✱</span>Instagram PR model</p>
+    <p class="sub">Original reels, photo posts and AI-made creators for brands in Bangladesh. Based in Dhaka, shooting and editing everything myself.</p>
+    <div class="cta">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="#packages">1 Reel + 1 Photo Post · 3,000 BDT</a>
+    </div>
+    <div class="cue"><i></i>Scroll, the portrait turns with you</div>
+  </div></div>
+</section>
+
+<section class="sec" id="reach" data-cam="reach"><div class="wrap">
+  <span class="tag rv">Reach &amp; stats</span>
+  <h2 class="rv">The numbers behind the posts</h2>
+  <p class="lede rv">A small but active audience in Bangladesh that watches, visits and shops. These are the figures from my CV.</p>
+  <div class="tiles rv" id="tiles">
+    <div class="tile"><b><span data-count="10">10</span>K+</b><span>Instagram followers</span></div>
+    <div class="tile"><b><span data-count="100">100</span>K+</b><span>Views on several posts</span></div>
+    <div class="tile"><b><span data-count="100">100</span>–<span data-count="200">200</span>K+</b><span>Monthly profile visits</span></div>
+  </div>
+
+  <div class="chart panel rv" id="chart">
+    <h3>Reach compared, in thousands</h3>
+    <p class="cap">Drawn to one scale, 0 to 200K. Hatched area is the upper end of the range.</p>
+    <div class="rows">
+      <div class="lab"><b>Followers</b><span>10K+</span></div>
+      <div class="track" role="img" aria-label="Followers: 10 thousand plus, on a 0 to 200 thousand scale"><div class="bar" style="--w:5%"></div></div>
+      <div class="lab"><b>Views on top posts</b><span>100K+ on several posts</span></div>
+      <div class="track" role="img" aria-label="Views on several posts: 100 thousand plus"><div class="bar" style="--w:50%"></div></div>
+      <div class="lab"><b>Profile visits / month</b><span>100K to 200K+</span></div>
+      <div class="track" role="img" aria-label="Monthly profile visits: 100 to 200 thousand plus"><div class="bar ext" style="--w:100%"></div><div class="bar" style="--w:50%"></div></div>
+    </div>
+    <div class="axis"><span></span><div><span>0</span><span>50K</span><span>100K</span><span>150K</span><span>200K</span></div></div>
+    <div class="notes">
+      <p><b>Posts travel past followers.</b> Several posts have reached about 10× the follower count.</p>
+      <p><b>Profile visits are the lead signal.</b> Monthly visits run 10 to 20× the followers, so people check the page after seeing a post.</p>
+    </div>
+  </div>
+
+  <div class="brands rv">
+    <h3>Brand collaborations &amp; promotion</h3>
+    <div class="chips">
+      <span class="chip">Charm Octane</span><span class="chip">Daho.Bd</span><span class="chip">Drip.verseco</span><span class="chip">Jerseyctaze.bd</span>
+      <span class="chip">Trashaesthetic.bd</span><span class="chip">Get The Juice</span><span class="chip">Zaraf</span><span class="chip">&amp; more</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="work" data-cam="work"><div class="wrap">
+  <span class="tag rv">Work</span>
+  <h2 class="rv">Pick a category, land on the real post</h2>
+  <p class="lede rv">Tap an icon to see that kind of work. Each card opens the post on Instagram.</p>
+  <div class="cats rv" role="tablist" aria-label="Work categories" id="cats"></div>
+  <div class="stagewrap panel rv" id="catpanel" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="toolkit" data-cam="toolkit"><div class="wrap">
+  <span class="tag rv">What I do</span>
+  <h2 class="rv">One creator, the whole pipeline</h2>
+  <div class="pills rv">
+    <span class="pill">Content creation</span><span class="pill">Original content</span><span class="pill">Instagram PR model</span>
+    <span class="pill">AI creation</span><span class="pill">Videography</span><span class="pill">Cinematography</span>
+    <span class="pill">Photography</span><span class="pill">Instagram marketing</span><span class="pill">Graphic design</span><span class="pill">Web design</span>
+  </div>
+  <div class="soft rv" aria-label="Software">
+    <div class="sw"><div class="t">Ps</div><div class="dots5"><i></i><i></i><i></i><i></i><i></i></div><span>Photoshop</span></div>
+    <div class="sw"><div class="t">Ai</div><div class="dots5"><i></i><i></i><i></i><i></i><i></i></div><span>Illustrator</span></div>
+    <div class="sw"><div class="t s">Cap<br>Cut</div><div class="dots5"><i></i><i></i><i></i><i></i><i></i></div><span>CapCut</span></div>
+    <div class="sw"><div class="t">Pr</div><div class="dots5"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div><span>Premiere</span></div>
+    <div class="sw"><div class="t">Id</div><div class="dots5"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div><span>InDesign</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="packages" data-cam="packages"><div class="wrap">
+  <span class="tag rv">Packages</span>
+  <h2 class="rv">Choose how we work together</h2>
+  <p class="lede rv">Start with the fixed-price collab, or pick a custom package and tell me what you need.</p>
+  <div class="pk-grid rv" id="pkgrid" role="radiogroup" aria-label="Packages"></div>
+  <div class="pick panel rv" id="pick" aria-live="polite"></div>
+  <p class="fine rv">The Starter collab is booked on WhatsApp. Custom packages and other inquiries start from my Instagram profile, and we can also continue on WhatsApp or email.</p>
+</div></section>
+
+<section class="sec" id="contact" data-cam="contact"><div class="wrap">
+  <span class="tag rv">Contact</span>
+  <h2 class="rv">Let's make something people watch</h2>
+  <div class="contact-grid">
+    <div class="wa panel rv">
+      <p class="lede" style="margin:0">Fastest way to book a collab is a WhatsApp message.</p>
+      <div class="num" id="wanum">+880 1789 431496</div>
+      <div class="row">
+        <a class="btn" id="wa-main" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.6-4.1A8 8 0 1120 11.5z"/><path d="M9.5 8.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 01-1.6-1.6l.8-1-1-2z"/></svg>Message on WhatsApp</a>
+        <button class="btn ghost" type="button" data-copy="+8801789431496">Copy number</button>
+      </div>
+    </div>
+    <div class="chan rv">
+      <a class="ch" href="https://www.instagram.com/naimur.naif/" target="_blank" rel="noopener"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></span><div><strong>Instagram</strong><span>@naimur.naif · DMs and inquiries</span></div></a>
+      <a class="ch" href="https://snapchat.com/t/eyCQSm6M" target="_blank" rel="noopener"><span class="b">S</span><div><strong>Snapchat</strong><span>Open my Snapchat</span></div></a>
+      <a class="ch" href="https://www.facebook.com/share/1FwjedsyQM/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="b">f</span><div><strong>Facebook</strong><span>Naimur Rashid Naif</span></div></a>
+      <a class="ch" href="https://www.tiktok.com/@naimurrashidnaif" target="_blank" rel="noopener"><span class="b">TT</span><div><strong>TikTok</strong><span>@naimurrashidnaif</span></div></a>
+      <div class="ch"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><div><strong>Email</strong><span>Naimurnaif@yahoo.com</span></div><button type="button" data-copy="Naimurnaif@yahoo.com">Copy</button></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer>Naimur Rashid Naif · Dhaka, Bangladesh</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Message Naimur on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.6-4.1A8 8 0 1120 11.5z"/><path d="M9.5 8.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 01-1.6-1.6l.8-1-1-2z"/></svg></a>
+
+<script>
+(function(){
+/* ---------- content config: edit links here ---------- */
+var PROFILE='https://www.instagram.com/naimur.naif/';
+var WA='8801789431496';
+function wa(msg){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+var ICON={
+  transition:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l9 10h5M3 17h4l2.5-2.8M13.5 9.2L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>',
+  reels:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8 7.6L20 19M8 16.4L20 5"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+  brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg>',
+  photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>'
+};
+/* posts: add {title, kind:'REEL'|'POST', url, thumb} to any category to link the exact Instagram post */
+var CATS=[
+ {id:'transition',label:'Transition posts',cover:'img/escalator.webp',pos:'50% 30%',
+  text:'Match cuts, speed ramps and scene-to-scene transitions that keep people watching to the last second.',
+  posts:[
+   {title:'Transition reel 1',kind:'REEL',url:'https://www.instagram.com/reel/DDv78TxJT1V/',thumb:'img/escalator.webp'},
+   {title:'Transition reel 2',kind:'REEL',url:'https://www.instagram.com/reel/DEPCTcuJMuM/',thumb:'img/sunglasses.webp'}]},
+ {id:'reels',label:'Reels editing',cover:'img/sunglasses.webp',pos:'38% 20%',
+  text:'Raw footage in, finished reel out: pacing, cuts, captions, sound and colour, edited in CapCut and Premiere.',
+  posts:[{title:'Edited reel',kind:'REEL',url:'https://www.instagram.com/reel/DgpR5UuRvZC/',thumb:'img/sunglasses.webp'}]},
+ {id:'ai',label:'AI creation',cover:'img/ai-cover.webp',pos:'50% 20%',
+  text:'AI-made visuals, characters and influencer-style content for brands that want something nobody else has.',
+  posts:[
+   {title:'AI influencer reel',kind:'REEL',url:'https://www.instagram.com/reel/Dbu1XHMxa0J/',thumb:'img/ai1.webp'},
+   {title:'AI creation reel',kind:'REEL',url:'https://www.instagram.com/reel/DZeyBRRRTIG/',thumb:'img/ai2.webp'}]},
+ {id:'brand',label:'Brand promotion',cover:'img/kurta.webp',pos:'50% 20%',
+  text:'Paid collaborations with Bangladeshi brands: concept, shoot, post and promotion to my audience.',
+  posts:[{title:'Brand promo reel',kind:'REEL',url:'https://www.instagram.com/reel/Dfrynj1Rxyw/',thumb:'img/kurta.webp'}]},
+ {id:'photo',label:'Photo & fashion',cover:'img/rose.webp',pos:'50% 25%',
+  text:'Styled photo posts and fashion looks, shot and edited in-house for feeds that look like a campaign.',
+  posts:[{title:'Fashion & lifestyle reel',kind:'REEL',url:'https://www.instagram.com/reel/DewxJ4KxyCu/',thumb:'img/rose.webp'}]}
+];
+var PKGS=[
+ {id:'starter',name:'Starter collab',sub:'1 Reel + 1 Photo Post',price:'3,000',unit:'BDT',badge:'Fixed price',feat:true,channel:'wa',
+  items:['One original Instagram Reel','One styled photo post','Your brand tagged and promoted to my audience','Booked and planned on WhatsApp']},
+ {id:'edit',name:'Reels editing',sub:'Edit your footage',price:'Custom quote',badge:'Custom',channel:'ig',
+  items:['Cuts, transitions and pacing','Captions, sound and colour','Single reels or a batch']},
+ {id:'ai',name:'AI influencer package',sub:'AI-made creator content',price:'Custom quote',badge:'Custom',channel:'ig',
+  items:['AI visuals and characters','Influencer-style reels and posts','Built around your brand']},
+ {id:'monthly',name:'Monthly brand partner',sub:'Ongoing content',price:'Custom quote',badge:'Custom',channel:'ig',
+  items:['Several reels and posts a month','Stories and promotion','Plan agreed on DM, WhatsApp or email']}
+];
+
+/* ---------- links ---------- */
+var hello='Hi Naimur, I found your portfolio and I would like to work with you.';
+['hdr-wa','wa-main','fab'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=wa(hello)});
+
+/* ---------- categories ---------- */
+var catsEl=document.getElementById('cats'),panel=document.getElementById('catpanel');
+var CUR='<svg viewBox="0 0 26 26"><path d="M2 2l0 20 5.5-4.6 3.6 8 3.4-1.6-3.6-7.8 7.2-.2z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+var PLAY='<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="#fff"/></svg>';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+CATS.forEach(function(c,i){
+  var b=document.createElement('button');b.type='button';b.className='cat';b.role='tab';b.id='tab-'+c.id;
+  b.setAttribute('aria-selected',i===0?'true':'false');b.setAttribute('aria-controls','catpanel');
+  b.innerHTML='<span class="ico">'+ICON[c.id==='ai'?'ai':c.id]+'</span><span>'+esc(c.label)+'</span>';
+  b.addEventListener('click',function(){pick(i)});
+  b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();var j=(i+n+CATS.length)%CATS.length;pick(j);catsEl.children[j].focus()}});
+  catsEl.appendChild(b);
+});
+function pick(i){
+  var c=CATS[i];
+  Array.prototype.forEach.call(catsEl.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+  panel.setAttribute('aria-labelledby','tab-'+c.id);
+  var posts=c.posts,first=posts.length?posts[0].url:PROFILE;
+  var html='<a class="sel" href="'+first+'" target="_blank" rel="noopener" aria-label="Open '+esc(c.label)+' on Instagram"><img src="'+c.cover+'" alt="" style="object-position:'+c.pos+'"><span class="open">Open on Instagram ↗</span><i></i><i></i><i></i><i></i>'+CUR+'</a>'+
+   '<div class="info"><h3>'+esc(c.label)+'</h3><p>'+esc(c.text)+'</p>'+(posts.length?'<div class="posts">':'<div style="display:none">')+
+   posts.map(function(p){return '<a class="post" href="'+p.url+'" target="_blank" rel="noopener"><img src="'+p.thumb+'" alt="" loading="lazy" style="object-position:50% 25%"><span class="k">'+p.kind+'</span>'+(p.kind==='REEL'?'<span class="play">'+PLAY+'</span>':'')+'<span class="go">'+esc(p.title)+'<small>Open on Instagram ↗</small></span></a>'}).join('')+
+   '</div><div class="more"><a class="btn ghost" href="'+PROFILE+'" target="_blank" rel="noopener">More '+esc(c.label.toLowerCase())+' on Instagram</a><a class="btn" href="'+wa('Hi Naimur, I am interested in: '+c.label)+'" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div></div>';
+  panel.innerHTML=html;
+}
+pick(0);
+
+/* ---------- packages ---------- */
+var grid=document.getElementById('pkgrid'),pickEl=document.getElementById('pick');
+PKGS.forEach(function(p,i){
+  var l=document.createElement('label');l.className='pkl';
+  l.innerHTML='<input class="sr" type="radio" name="pkg" id="pk-'+p.id+'" value="'+i+'"'+(i===0?' checked':'')+'><div class="pk'+(p.feat?' feat':'')+'"><span class="badge">'+p.badge+'</span><h3>'+esc(p.name)+'</h3><div class="price'+(p.unit?'':' q')+'">'+p.price+(p.unit?'<small>'+p.unit+'</small>':'')+'</div><p style="font-size:.85rem;font-weight:500">'+esc(p.sub)+'</p><ul>'+p.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div><span class="tick" aria-hidden="true"></span>';
+  l.querySelector('input').addEventListener('change',function(){summary(i)});
+  grid.appendChild(l);
+});
+function summary(i){
+  var p=PKGS[i],price=p.unit?p.price+' '+p.unit:'custom quote';
+  var msg='Hi Naimur, I would like to book: '+p.name+' ('+p.sub+')'+(p.unit?' for '+p.price+' '+p.unit:'')+'.';
+  var main=p.channel==='wa'
+   ?'<a class="btn" href="'+wa(msg)+'" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn ghost" href="'+PROFILE+'" target="_blank" rel="noopener">Instagram profile</a>'
+   :'<a class="btn" href="'+PROFILE+'" target="_blank" rel="noopener">Inquire on Instagram</a><a class="btn ghost" href="'+wa('Hi Naimur, I am interested in the '+p.name+' package. Can we discuss?')+'" target="_blank" rel="noopener">Or WhatsApp</a>';
+  pickEl.innerHTML='<p>You picked <b>'+esc(p.name)+'</b> · '+price+'</p><div class="act">'+main+'</div>';
+}
+summary(0);
+
+/* ---------- copy buttons ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy]');if(!b)return;
+  var t=b.getAttribute('data-copy'),old=b.textContent;
+  function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=old},1600)}
+  function fb(){var s=document.getElementById('wanum');if(s&&t.charAt(0)==='+'){var r=document.createRange();r.selectNodeContents(s);var sel=getSelection();sel.removeAllRanges();sel.addRange(r)}b.textContent='Select & copy';setTimeout(function(){b.textContent=old},1600)}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}
+});
+
+/* ---------- scroll-scrubbed portrait ---------- */
+var N=136,FW=1600,FH=900,FX=.47,FY=.36;
+var cv=document.getElementById('stage'),ctx=cv.getContext('2d');
+var frames=new Array(N),loaded=0,ready=false;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var loader=document.getElementById('loader'),lbar=document.getElementById('lbar'),lpct=document.getElementById('lpct');
+function prog(){var p=loaded/N;lbar.style.transform='scaleX('+p+')';lpct.textContent='Loading '+Math.round(p*100)+'%'}
+function finish(){if(ready)return;ready=true;loader.classList.add('done');sizeCanvas();measure();frame(true)}
+var queue=[],active=0;
+for(var i=0;i<N;i++)queue.push(i);
+function pump(){
+  while(active<10&&queue.length){(function(i){
+    active++;var im=new Image();im.decoding='async';
+    im.onload=im.onerror=function(){active--;loaded++;prog();if(loaded>=N)finish();else pump()};
+    im.src='f/'+String(i+1).padStart(3,'0')+'.webp';frames[i]=im;
+  })(queue.shift())}
+}
+pump();setTimeout(function(){if(loaded>8)finish()},9000);
+
+var DPR=1,CW=0,CH=0;
+function sizeCanvas(){DPR=Math.min(window.devicePixelRatio||1,2);CW=innerWidth;CH=innerHeight;
+  var s=Math.min(1,2600/(CW*DPR));cv.width=Math.round(CW*DPR*s);cv.height=Math.round(CH*DPR*s)}
+/* camera per section: zoom, face x, face y on screen (0..1) */
+var CAM_L={hero:[1.5,.77,.46],reach:[1.3,.20,.46],work:[1.2,.50,.45],toolkit:[1.45,.80,.46],packages:[1.3,.16,.46],contact:[1.5,.74,.46]};
+var CAM_P={hero:[1,.5,.36],reach:[1.15,.5,.36],work:[1.1,.5,.36],toolkit:[1.2,.5,.36],packages:[1.15,.5,.36],contact:[1.1,.5,.36]};
+var secs=[].slice.call(document.querySelectorAll('[data-cam]')),tops=[],docMax=1;
+function measure(){tops=secs.map(function(s){return s.getBoundingClientRect().top+scrollY});docMax=Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+function ease(t){return t*t*(3-2*t)}
+function cam(){
+  var port=innerWidth/innerHeight<1.1,T=port?CAM_P:CAM_L,s=scrollY+innerHeight*.35,i=0;
+  for(var k=0;k<tops.length;k++)if(s>=tops[k])i=k;
+  var a=T[secs[i].dataset.cam],j=Math.min(i+1,secs.length-1),b=T[secs[j].dataset.cam];
+  var span=(tops[j]||tops[i]+1)-tops[i],u=j===i?0:ease(Math.max(0,Math.min(1,(s-tops[i])/Math.max(1,span))));
+  return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];
+}
+var cur=0,last=-1,lastKey='';
+function nearest(i){i=Math.max(0,Math.min(N-1,i));var im=frames[i];if(im&&im.naturalWidth)return im;
+  for(var d=1;d<N;d++){var a=frames[i-d],b=frames[i+d];if(a&&a.naturalWidth)return a;if(b&&b.naturalWidth)return b}return null}
+function draw(f,c){
+  var w=cv.width,h=cv.height,A=w/h,port=A<1.1,sx,sy,sw,sh,dh=h;
+  if(port){
+    dh=Math.min(w*1.2228,h*.62);sh=FH/c[0];sw=sh*(w/dh);
+    if(sw>FW){sw=FW;sh=sw*dh/w}
+  }else{
+    var sw0,sh0;if(A>FW/FH){sw0=FW;sh0=FW/A}else{sh0=FH;sw0=FH*A}
+    sw=sw0/c[0];sh=sh0/c[0];
+  }
+  sx=Math.max(0,Math.min(FW-sw,FX*FW-c[1]*sw));sy=Math.max(0,Math.min(FH-sh,FY*FH-c[2]*sh));
+  var i=Math.floor(f),a=f-i,im=nearest(i);if(!im)return;
+  if(port){ctx.globalAlpha=1;ctx.fillStyle='#080304';ctx.fillRect(0,0,w,h)}
+  ctx.globalAlpha=1;ctx.drawImage(im,sx,sy,sw,sh,0,0,w,dh);
+  if(a>.02&&i<N-1){var n=nearest(i+1);if(n){ctx.globalAlpha=a;ctx.drawImage(n,sx,sy,sw,sh,0,0,w,dh);ctx.globalAlpha=1}}
+  if(port){var g=ctx.createLinearGradient(0,dh*.6,0,dh);g.addColorStop(0,'rgba(8,3,4,0)');g.addColorStop(1,'rgba(8,3,4,1)');ctx.fillStyle=g;ctx.fillRect(0,dh*.6,w,dh*.4+1)}
+}
+var veil=document.getElementById('veil'),dim=document.getElementById('dim'),bar=document.getElementById('prog');
+function frame(force){
+  var p=Math.max(0,Math.min(1,scrollY/docMax)),target=p*(N-1);
+  cur=reduce||force?target:cur+(target-cur)*.14;
+  if(Math.abs(target-cur)<.003)cur=target;
+  var c=cam(),key=cur.toFixed(3)+c.map(function(v){return v.toFixed(3)}).join();
+  if(key!==lastKey&&ready){draw(cur,c);lastKey=key}
+  var h=Math.max(0,Math.min(1,scrollY/(innerHeight*.8)));
+  veil.style.opacity=(1-h*.65).toFixed(3);dim.style.opacity=(h*.82).toFixed(3);
+  bar.style.transform='scaleX('+p.toFixed(4)+')';
+  reveal();
+}
+/* scroll-linked reveal: always fully visible at rest */
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+function reveal(){
+  if(reduce)return;var vh=innerHeight;
+  for(var i=0;i<rv.length;i++){var el=rv[i],r=el.getBoundingClientRect();
+    if(r.bottom<-50||r.top>vh+200){continue}
+    var t=Math.max(0,Math.min(1,(vh*.96-r.top)/(vh*.32)));
+    el.style.opacity=(.18+.82*t).toFixed(3);el.style.transform='translate3d(0,'+((1-t)*34).toFixed(1)+'px,0)'}
+}
+/* counters and bars */
+var tiles=document.getElementById('tiles'),chart=document.getElementById('chart');
+chart.classList.add('armed');
+var counters=[].slice.call(document.querySelectorAll('[data-count]'));
+if(!reduce)counters.forEach(function(c){c.textContent='0'});
+function count(){
+  var t0=performance.now();
+  (function s(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);
+    counters.forEach(function(c){c.textContent=Math.round(c.dataset.count*e)});
+    if(k<1)requestAnimationFrame(s)})(t0);
+}
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){if(!reduce)count();o.disconnect()}})},{threshold:.4}).observe(tiles);
+  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){chart.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(chart);
+}else{counters.forEach(function(c){c.textContent=c.dataset.count});chart.classList.add('in')}
+
+function loop(){frame(false);requestAnimationFrame(loop)}
+addEventListener('resize',function(){sizeCanvas();measure();lastKey=''});
+addEventListener('load',function(){measure();setTimeout(measure,600)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+sizeCanvas();measure();requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
